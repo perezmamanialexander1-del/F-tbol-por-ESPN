@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fútbol por ESPN - Resultados, estadísticas y highlights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'BentonSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f7f7f7;
+            color: #222;
+        }
+        
+        .top-nav {
+            background-color: #000;
+            color: #fff;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e31937;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 12px;
+            transition: background 0.2s;
+        }
+        
+        .nav-links a:hover {
+            background-color: #333;
+        }
+        
+        .sub-nav {
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+        }
+        
+        .sub-nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .soccer-icon {
+            width: 40px;
+            height: 40px;
+            background: #e31937;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+        }
+        
+        .sub-nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+            font-size: 14px;
+        }
+        
+        .sub-nav-links a {
+            color: #222;
+            text-decoration: none;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        
+        .sub-nav-links a:hover {
+            border-bottom-color: #e31937;
+        }
+        
+        .main-container {
+            max-width: 1280px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .hero-story {
+            background: #fff;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+        
+        .hero-content {
+            padding: 20px;
+        }
+        
+        .hero-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .hero-title a {
+            color: #222;
+            text-decoration: none;
+        }
+        
+        .hero-title a:hover {
+            color: #e31937;
+        }
+        
+        .hero-excerpt {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .hero-meta {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .news-card {
+            background: #fff;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .news-content {
+            padding: 15px;
+        }
+        
+        .news-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .news-title a {
+            color: #222;
+            text-decoration: none;
+        }
+        
+        .news-title a:hover {
+            color: #e31937;
+        }
+        
+        .news-excerpt {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .news-meta {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .section-header {
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            text-transform: uppercase;
+        }
+        
+        .headlines-list {
+            background: #fff;
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .headline-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .headline-item:last-child {
+            border-bottom: none;
+        }
+        
+        .headline-link {
+            color: #222;
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+        }
+        
+        .headline-link:hover {
+            color: #e31937;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .sidebar-card {
+            background: #fff;
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            color: #222;
+        }
+        
+        .sidebar-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+        
+        .sidebar-item:last-child {
+            border-bottom: none;
+        }
+        
+        .sidebar-item a {
+            color: #222;
+            text-decoration: none;
+        }
+        
+        .sidebar-item a:hover {
+            color: #e31937;
+        }
+        
+        .video-card {
+            background: #fff;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .play-button {
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+        }
+        
+        .video-title {
+            padding: 12px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            padding: 4px 8px;
+            font-size: 11px;
+            border-radius: 2px;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .feature-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 30px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .feature-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="logo">ESPN</a>
+                <ul class="nav-links">
+                    <li><a href="#">Resultados</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <span style="font-size: 12px; color: #999;">Ha llegado a la edición de ESPN Deportes</span>
+            </div>
+        </div>
+    </nav>
+    
+    <nav class="top-nav" style="background: #222;">
+        <div class="nav-container">
+            <ul class="nav-links" style="flex-wrap: wrap;">
+                <li><a href="#">Fútbol</a></li>
+                <li><a href="#">F. Americano</a></li>
+                <li><a href="#">Básquetbol</a></li>
+                <li><a href="#">MLB</a></li>
+                <li><a href="#">F1</a></li>
+                <li><a href="#">Boxeo</a></li>
+                <li><a href="#">NHL</a></li>
+                <li><a href="#">MMA</a></li>
+                <li><a href="#">WNBA</a></li>
+                <li><a href="#">Más Deportes</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="sub-nav">
+        <div class="sub-nav-container">
+            <div class="soccer-icon">⚽</div>
+            <ul class="sub-nav-links">
+                <li><a href="#">Portada</a></li>
+                <li><a href="#">Resultados</a></li>
+                <li><a href="#">Ligas</a></li>
+                <li><a href="#">Calendario</a></li>
+                <li><a href="#">Equipos</a></li>
+                <li><a href="#">Posiciones</a></li>
+                <li><a href="#">Altas y bajas</a></li>
+                <li><a href="#">ESPN Fantasy</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="main-content">
+            <article class="hero-story">
+                <div class="hero-image">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 2;">
+                        <div style="font-size: 48px; color: #fff; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">🏆</div>
+                        <div style="font-size: 24px; color: #fff; font-weight: bold; margin-top: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">LIONEL MESSI</div>
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <h2 class="hero-title">
+                        <a href="#">Messi "debe volver" a Barça: candidato a presidente del club</a>
+                    </h2>
+                    <p class="hero-excerpt">
+                        Marc Ciria se expresó en la misma sintonía que otro aspirante a mandamás Culé, Víctor Font.
+                    </p>
+                    <div class="hero-meta">2h • Lluis Bou • Getty Images</div>
+                </div>
+            </article>
+            
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-image">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 60px;">🔴</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">
+                            <a href="#">Sama Nomoko, perla de Barcelona, afuera un año por una grave lesión</a>
+                        </h3>
+                        <p class="news-excerpt">
+                            El juvenil de 17 años sufrió una rotura de ligamentos cruzados y meniscos de la rodilla derecha.
+                        </p>
+                        <div class="news-meta">1h • Lluis Bou</div>
+                    </div>
+                </article>
+                
+                <article class="news-card">
+                    <div class="news-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 60px;">🧤</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">
+                            <a href="#">Flick revela por qué Ter Stegen fue titular con Barcelona en Copa del Rey</a>
+                        </h3>
+                        <p class="news-excerpt">
+                            El entrenador ya le había abierto la puerta a su compatriota para buscar club en enero.
+                        </p>
+                        <div class="news-meta">4h • Lluis Bou</div>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="section-header">
+                <h2 class="section-title">TITULARES DE FÚTBOL</h2>
+            </div>
+            
+            <div class="headlines-list">
+                <div class="headline-item">
+                    <a href="#" class="headline-link">• Nigeria acusa a RD Congo de alineación indebida</a>
+                </div>
+                <div class="headline-item">
+                    <a href="#" class="headline-link">• Los votos de Messi y Scaloni en The Best</a>
+                </div>
+                <div class="headline-item">
+                    <a href="#" class="headline-link">• PSG deberá pagar 61M de euros a Mbappé</a>
+                </div>
+                <div class="headline-item">
+                    <a href="#" class="headline-link">• Solo 1/4 de boletos de México vs Portugal</a>
+                </div>
+                <div class="headline-item">
+                    <a href="#" class="headline-link">• Mundial: FIFA anuncia nuevo sistema y precios</a>
+                </div>
+                <div class="headline-item">
+                    <a href="#" class="headline-link">• Liverpool: 21 años y medio de cárcel al autor de atropello masivo</a>
+                </div>
+                <div class="headline-item">
+                    <a href="#" class="headline-link">• Bonmatí ganó su tercer The Best consecutivo</a>
+                </div>
+                <div class="headline-item">
+                    <a href="#" class="headline-link">• Santi Gimenez analiza operarse tobillo derecho</a>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <h2 class="section-title">REAL MADRID</h2>
+            </div>
+            
+            <article class="hero-story">
+                <div class="hero-image" style="height: 300px; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 80px;">👑</div>
+                </div>
+                <div class="hero-content">
+                    <h2 class="hero-title">
+                        <a href="#">Pitarch y David Jiménez, las nuevas perlas de Real Madrid que podrían debutar en Copa del Rey</a>
+                    </h2>
+                    <p class="hero-excerpt">
+                        Se espera que Xabi Alonso presente un once "competitivo" pero con algunas rotaciones ante Talavera.
+                    </p>
+                    <div class="hero-meta">2h • Rodra • ESPN.com</div>
+                </div>
+            </article>
+            
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 60px;">⚠️</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">
+                            <a href="#">Regla puede limitar minutos de Mastantuono en Copa</a>
+                        </h3>
+                        <p class="news-excerpt">
+                            Al estar registrado como jugador del equipo filial, Franco debe limitar sus minutos si juegan otros canteranos.
+                        </p>
+                        <div class="news-meta">21h • Rodra</div>
+                    </div>
+                </article>
+                
+                <article class="news-card">
+                    <div class="news-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 60px;">💭</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">
+                            <a href="#">Xabi Alonso y los "cambios" desde que llegó a Real Madrid: "No soy el mismo que en junio"</a>
+                        </h3>
+                        <p class="news-excerpt">
+                            El DT hizo una profunda reflexión sobre todo lo que ha atravesado desde que arribó a la Casa Blanca.
+                        </p>
+                        <div class="news-meta">1d • Rodra</div>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="feature-box">
+                <h3 class="feature-title">Opinión: Rafa Ramos</h3>
+                <p class="feature-text">Y ahora... ¡Toluca y el Turco van por el América!</p>
+                <p class="feature-text" style="margin-top: 10px; opacity: 0.9;">
+                    Luego de vencer a Tigres, el bicampeón del futbol mexicano ya piensa en repetir la hazaña de las Águilas.
+                </p>
+            </div>
+            
+            <div class="section-header">
+                <h2 class="section-title">SELECCIÓN MEXICANA</h2>
+            </div>
+            
+            <article class="news-card" style="max-width: 100%;">
+                <div class="news-image" style="height: 250px; background: linear-gradient(135deg, #13547a 0%, #80d0c7 100%);">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 80px;">🇲🇽</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">
+                        <a href="#">Cuatro seleccionados de México realizan trabajos en el CAR</a>
+                    </h3>
+                    <p class="news-excerpt">
+                        Fuentes cercanas aseguraron a ESPN que los jugadores se acercaron al cuerpo técnico del Tricolor en busca de acercarse a su 100 por ciento.
+                    </p>
+                    <div class="news-meta">16h • León Lecanda</div>
+                </div>
+            </article>
+        </div>
+        
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">TITULARES</h3>
+                <div class="sidebar-item">
+                    <a href="#">Nigeria acusa a RD Congo de alineación indebida</a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="#">Los votos de Messi y Scaloni en The Best</a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="#">PSG deberá pagar 61M de euros a Mbappé</a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="#">Solo 1/4 de boletos de México vs Portugal</a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="#">Mundial: FIFA anuncia nuevo sistema y precios</a>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="play-button">▶</div>
+                    <div class="video-duration">1:42</div>
+                </div>
+                <div class="video-title">
+                    Dembélé, Luis Enrique y Bonmatí encabezaron los premios The Best 2025
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                    <div class="play-button">▶</div>
+                    <div class="video-duration">2:39</div>
+                </div>
+                <div class="video-title">
+                    México confirmó duelos de preparación ante Bolivia, Islandia y Panamá
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+                    <div class="play-button">▶</div>
+                    <div class="video-duration">0:53</div>
+                </div>
+                <div class="video-title">
+                    Duilio Davino responde si Santi Gimenez está riesgo de no llegar al Mundial 2026
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">LIVERPOOL</h3>
+                <div class="sidebar-item">
+                    <a href="#">¿Quién tiene la culpa de las dificultades del Liverpool?</a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="#">Marisa Lara: No hay vuelta atrás en la situación de Salah</a>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">COPA INTERCONTINENTAL</h3>
+                <div class="sidebar-item">
+                    <a href="#">¿Qué es y por qué se juega la Copa Intercontinental?</a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="#">PSG vs Flamengo: posibles alineaciones</a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="#">Títulos, goles y más: por qué Dembélé se quedó con los premios</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>
